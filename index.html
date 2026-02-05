@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lời tỏ tình</title>
+    <style>
+        /* Tối ưu hóa cho màn hình điện thoại */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Ngăn cuộn trang khi nút nhảy */
+            touch-action: manipulation;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            width: 85%;
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+
+        .heart {
+            font-size: 70px;
+            color: #ff5e6c;
+            animation: beat 0.8s infinite alternate;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.15); }
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-yes {
+            background-color: #4cd137;
+            color: white;
+            min-width: 110px;
+        }
+
+        .btn-no {
+            background-color: #ff7675;
+            color: white;
+            min-width: 110px;
+            position: relative;
+            z-index: 999;
+        }
+
+        /* Hiệu ứng khi nhấn nút Đồng ý */
+        .btn-yes:active {
+            transform: scale(0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div class="heart">❤️</div>
+        
+        <h2>Bảo bối ơi! ❤️</h2>
+        
+        <p>Từ lâu lắm rồi, tim mình đã lỡ nhịp vì bạn... <br>
+        Bạn có đồng ý làm "gấu bự" của mình hem?</p>
+
+        <div class="btn-group">
+            <button class="btn-yes" onclick="accepted()">Đồng ý lun!</button>
+            <button class="btn-no" id="noBtn" onclick="moveButton()">Hổng chịu đâu 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            
+            // Tính toán vị trí ngẫu nhiên nhưng vẫn nằm trong màn hình
+            const padding = 50;
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            
+            const randomX = Math.floor(Math.random() * maxX) + padding/2;
+            const randomY = Math.floor(Math.random() * maxY) + padding/2;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function accepted() {
+            document.getElementById('mainCard').innerHTML = `
+                <div class="heart">💖</div>
+                <h2>Yêuuu quá đi!</h2>
+                <p>Cảm ơn bạn đã đồng ý nhen! <br> Chuẩn bị đi chơi thôi nào! 🥰</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
